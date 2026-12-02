@@ -1,5 +1,9 @@
 frappe.ui.form.on("Integration Log Settings", {
 	refresh(frm) {
+		frm.set_intro(
+			__("\"Backfill now\" imports existing error records of the enabled sources into the integration log. Entries that already exist are not created twice."),
+			"blue"
+		);
 		frm.add_custom_button(__("Backfill now"), () => {
 			frappe.call({
 				method: "integration_log.api.start_backfill",

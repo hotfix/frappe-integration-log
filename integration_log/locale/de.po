@@ -16,21 +16,6 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.18.0\n"
 
-#. Description of the 'Retention (days)' (Int) field in DocType 'Integration
-#. Log Settings'
-#: integration_log/integration_log/doctype/integration_log_settings/integration_log_settings.json:20
-msgid "0 = never delete"
-msgstr "0 = nie löschen"
-
-#: integration_log/integration_log/doctype/integration_log_entry/integration_log_entry.js:14
-#: integration_log/integration_log/doctype/integration_log_entry/integration_log_entry.js:18
-#: integration_log/integration_log/doctype/integration_log_entry/integration_log_entry.js:19
-#: integration_log/integration_log/doctype/integration_log_entry/integration_log_entry_list.js:31
-#: integration_log/integration_log/doctype/integration_log_entry/integration_log_entry_list.js:37
-#: integration_log/integration_log/doctype/integration_log_entry/integration_log_entry_list.js:38
-msgid "Acknowledge"
-msgstr "Erledigt"
-
 #. Option for the 'State' (Select) field in DocType 'Integration Log Entry'
 #: integration_log/integration_log/doctype/integration_log_entry/integration_log_entry.json:34
 #: integration_log/integration_log/doctype/integration_log_entry/integration_log_entry_list.js:10
@@ -123,13 +108,7 @@ msgstr "Integrations-Protokoll nach Quelle"
 #. Setting'
 #: integration_log/integration_log/doctype/integration_log_source_setting/integration_log_source_setting.json
 msgid "Minimum Severity"
-msgstr "Ab Stufe"
-
-#. Description of the 'Include Error Log' (Check) field in DocType 'Integration
-#. Log Settings'
-#: integration_log/integration_log/doctype/integration_log_settings/integration_log_settings.json:13
-msgid "Mirror Error Log records into the integration log."
-msgstr "Fehlerprotokoll-Einträge in das Integrations-Protokoll spiegeln."
+msgstr "Mindest-Schweregrad"
 
 #: integration_log/integration_log/doctype/integration_log_settings/integration_log_settings.js
 msgid "No enabled sources to backfill."
@@ -139,12 +118,6 @@ msgstr "Keine aktiven Quellen für den Nachimport."
 #: integration_log/integration_log/doctype/integration_log_entry/integration_log_entry.json:124
 msgid "Occurred On"
 msgstr "Aufgetreten am"
-
-#. Description of the 'Sources' (Table) field in DocType 'Integration Log
-#. Settings'
-#: integration_log/integration_log/doctype/integration_log_settings/integration_log_settings.json
-msgid "One row per registered source. Empty minimum severity = default of the app."
-msgstr "Eine Zeile je registrierter Quelle. Leeres Feld Ab Stufe = Vorgabe der App."
 
 #. Label of a shortcut in the Integration Log Workspace
 #: integration_log/integration_log/workspace/integration_log/integration_log.json:44
@@ -179,7 +152,7 @@ msgstr "Offen nach Quelle"
 #: integration_log/integration_log/doctype/integration_log_entry/integration_log_entry_list.js:7
 msgctxt "Integration Log Entry"
 msgid "Resolved"
-msgstr "Gelöst"
+msgstr "Behoben"
 
 #. Label of the resolved_automatically (Check) field in DocType 'Integration
 #. Log Entry'
@@ -192,14 +165,6 @@ msgstr "Automatisch gelöst"
 #: integration_log/integration_log/doctype/integration_log_settings/integration_log_settings.json:18
 msgid "Retention (days)"
 msgstr "Aufbewahrung (Tage)"
-
-#: integration_log/api.py:100
-msgid "Retry is not available for this entry."
-msgstr "Für diesen Eintrag ist kein erneuter Versuch möglich."
-
-#: integration_log/api.py:113
-msgid "Retry triggered."
-msgstr "Erneuter Versuch ausgelöst."
 
 #. Label of the severity (Select) field in DocType 'Integration Log Entry'
 #: integration_log/integration_log/doctype/integration_log_entry/integration_log_entry.json:43
@@ -222,10 +187,6 @@ msgstr "Quellstatus"
 msgid "Sources"
 msgstr "Quellen"
 
-#: integration_log/api.py:97
-msgid "This source does not support retry."
-msgstr "Diese Quelle unterstützt keinen erneuten Versuch."
-
 #. Option for the 'Severity' (Select) field in DocType 'Integration Log Entry'
 #: integration_log/integration_log/doctype/integration_log_entry/integration_log_entry.json:45
 msgid "error"
@@ -245,3 +206,87 @@ msgstr "Warnung"
 #, python-brace-format
 msgid "{0} entries updated"
 msgstr "{0} Einträge aktualisiert"
+
+msgid "Mark as done"
+msgstr "Als erledigt markieren"
+
+msgid "Mark entry as done"
+msgstr "Eintrag als erledigt markieren"
+
+msgid "Mark entries as done"
+msgstr "Einträge als erledigt markieren"
+
+msgid "Note (optional)"
+msgstr "Anmerkung (optional)"
+
+msgid "Please select entries first."
+msgstr "Bitte zuerst Einträge auswählen."
+
+msgid "1 entry updated"
+msgstr "1 Eintrag aktualisiert"
+
+msgid "Run operation again"
+msgstr "Vorgang erneut ausführen"
+
+msgid "Run the failed operation for this entry again?"
+msgstr "Den fehlgeschlagenen Vorgang für diesen Eintrag erneut ausführen?"
+
+msgid "This entry is open. Check it and mark it as done once handled. Entries fixed by the source itself are set to resolved automatically."
+msgstr "Dieser Eintrag ist offen. Bitte prüfen und als erledigt markieren, sobald er bearbeitet ist. Wird das Problem in der Quelle selbst behoben, wechselt der Eintrag automatisch auf „Behoben“."
+
+msgid "\"Backfill now\" imports existing error records of the enabled sources into the integration log. Entries that already exist are not created twice."
+msgstr "„Jetzt nachimportieren“ übernimmt vorhandene Fehlerprotokolle der aktiven Quellen in das Integrations-Protokoll. Bereits vorhandene Einträge werden nicht doppelt angelegt."
+
+msgid "Acknowledged and resolved entries are deleted after only {0} days."
+msgstr "Erledigte und behobene Einträge werden schon nach {0} Tagen gelöscht."
+
+msgid "This source does not support running the operation again."
+msgstr "Diese Quelle unterstützt keine erneute Ausführung des Vorgangs."
+
+msgid "The operation cannot be run again: the source record is gone or no longer failed."
+msgstr "Der Vorgang kann nicht erneut ausgeführt werden: Der Quelldatensatz fehlt oder ist nicht mehr fehlgeschlagen."
+
+msgid "Operation started again."
+msgstr "Der Vorgang wurde erneut ausgeführt."
+
+msgid "Open: needs a look. Acknowledged: a person marked it as done. Resolved: the source fixed itself."
+msgstr "Offen: muss geprüft werden. Erledigt: von einer Person als erledigt markiert. Behoben: die Quelle hat sich selbst korrigiert."
+
+msgid "Status of the source record at the time of the error."
+msgstr "Status des Quelldatensatzes zum Zeitpunkt des Fehlers."
+
+msgid "Technical details (shop, operation, reference)."
+msgstr "Technische Details (Shop, Vorgang, Referenz)."
+
+msgid "Also show technical system errors (Error Log) in the integration log."
+msgstr "Technische Systemfehler (Fehlerprotokoll) ebenfalls im Integrations-Protokoll anzeigen."
+
+msgid "One row per registered source. Only entries at or above the minimum severity are created. Empty = default of the app."
+msgstr "Eine Zeile je registrierter Quelle. Es werden nur Einträge ab dem Mindest-Schweregrad angelegt. Leer = Vorgabe der App."
+
+msgid "Acknowledged and resolved entries are deleted automatically after this many days. Open entries are kept. 0 = never delete."
+msgstr "Erledigte und behobene Einträge werden nach dieser Anzahl Tage automatisch gelöscht. Offene Einträge bleiben bestehen. 0 = nie löschen."
+
+msgid "What happened"
+msgstr "Was ist passiert"
+
+msgid "Origin"
+msgstr "Herkunft"
+
+msgid "Handling"
+msgstr "Bearbeitung"
+
+msgid "Technical Details"
+msgstr "Technische Details"
+
+msgid "Entries"
+msgstr "Einträge"
+
+msgid "By Source"
+msgstr "Nach Quelle"
+
+msgid "Errors from your integrations"
+msgstr "Fehler aus Ihren Anbindungen"
+
+msgid "Errors and warnings from connected systems, for example the shop, collect here. Check the open entries and mark them as done once handled."
+msgstr "Hier landen Fehler und Warnungen aus angebundenen Systemen, z. B. dem Shop. Offene Einträge prüfen und als erledigt markieren, sobald sie bearbeitet sind."

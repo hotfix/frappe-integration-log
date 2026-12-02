@@ -175,7 +175,7 @@ def _mirror_values(config: SourceConfig, doc, severity: str, group_key: str | No
 		"severity": severity,
 		"source": config.source,
 		"area": _area(config, doc),
-		"title": (title or _first_line(message) or doc.name)[:MAX_TITLE],
+		"title": _shorten(title or _first_line(message) or doc.name, MAX_TITLE),
 		"message": message,
 		"source_status": _source_status(config, doc),
 		"source_doctype": doc.doctype,
@@ -209,6 +209,17 @@ def _context(config: SourceConfig, doc) -> str | None:
 	return json.dumps(
 		{field: doc.get(field) for field in config.context_fields}, default=str, ensure_ascii=False
 	)
+
+
+def _shorten(text: str, limit: int) -> str:
+	"""Cut at a word boundary with an ellipsis; text without a usable space is cut hard."""
+	if len(text) <= limit:
+		return text
+	cut = text[: limit - 1]
+	space = cut.rfind(" ")
+	if space >= limit // 2:
+		cut = cut[:space]
+	return cut.rstrip() + "…"
 
 
 def _first_line(text: str) -> str:

@@ -6,25 +6,29 @@
  "title_field": "title",
  "in_create": 1,
  "field_order": [
+  "sb_what",
   "state",
   "severity",
-  "source",
-  "area",
   "title",
   "message",
+  "sb_origin",
+  "source",
+  "area",
+  "occurred_on",
+  "last_seen",
+  "ref_doctype",
+  "ref_name",
+  "sb_handling",
+  "note",
+  "acknowledged_by",
+  "acknowledged_on",
+  "resolved_automatically",
+  "sb_tech",
   "source_status",
   "source_doctype",
   "source_name",
   "group_key",
-  "context",
-  "ref_doctype",
-  "ref_name",
-  "occurred_on",
-  "last_seen",
-  "acknowledged_by",
-  "acknowledged_on",
-  "note",
-  "resolved_automatically"
+  "context"
  ],
  "fields": [
   {
@@ -34,9 +38,10 @@
    "read_only": 1,
    "options": "Open\nAcknowledged\nResolved",
    "default": "Open",
-   "in_list_view": 1,
+   "in_list_view": 0,
    "in_standard_filter": 1,
-   "search_index": 1
+   "search_index": 1,
+   "description": "Open: needs a look. Acknowledged: a person marked it as done. Resolved: the source fixed itself."
   },
   {
    "fieldname": "severity",
@@ -84,7 +89,8 @@
    "fieldname": "source_status",
    "fieldtype": "Data",
    "label": "Source Status",
-   "read_only": 1
+   "read_only": 1,
+   "description": "Status of the source record at the time of the error."
   },
   {
    "fieldname": "source_doctype",
@@ -112,7 +118,7 @@
    "fieldtype": "Small Text",
    "label": "Context",
    "read_only": 1,
-   "description": "JSON"
+   "description": "Technical details (shop, operation, reference)."
   },
   {
    "fieldname": "ref_doctype",
@@ -163,6 +169,27 @@
    "fieldtype": "Check",
    "label": "Resolved Automatically",
    "read_only": 1
+  },
+  {
+   "fieldname": "sb_what",
+   "fieldtype": "Section Break",
+   "label": "What happened"
+  },
+  {
+   "fieldname": "sb_origin",
+   "fieldtype": "Section Break",
+   "label": "Origin"
+  },
+  {
+   "fieldname": "sb_handling",
+   "fieldtype": "Section Break",
+   "label": "Handling"
+  },
+  {
+   "fieldname": "sb_tech",
+   "fieldtype": "Section Break",
+   "label": "Technical Details",
+   "collapsible": 1
   }
  ],
  "permissions": [

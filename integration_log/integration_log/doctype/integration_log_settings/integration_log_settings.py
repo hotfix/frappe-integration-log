@@ -1,7 +1,10 @@
 import frappe
+from frappe import _
 from frappe.model.document import Document
 
 from integration_log import registry
+
+MIN_SAFE_RETENTION_DAYS = 7
 
 
 class IntegrationLogSettings(Document):
@@ -21,6 +24,14 @@ class IntegrationLogSettings(Document):
 
 	def validate(self):
 		self._clean_sources()
+		if 0 < (self.retention_days or 0) < MIN_SAFE_RETENTION_DAYS:
+			frappe.msgprint(
+				_("Acknowledged and resolved entries are deleted after only {0} days.").format(
+					self.retention_days
+				),
+				indicator="orange",
+				alert=True,
+			)
 
 	def _validate_links(self):
 		# Frappe validates links before validate(): drop rows of DocTypes that no longer exist

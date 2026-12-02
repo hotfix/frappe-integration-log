@@ -94,10 +94,13 @@ def retry(name: str) -> dict:
 	entry = frappe.get_doc(ENTRY, name)
 	config = registry.get_source(entry.source_doctype)
 	if config is None or not config.retry_method:
-		return {"ok": False, "message": _("This source does not support retry.")}
+		return {"ok": False, "message": _("This source does not support running the operation again.")}
 
 	if not retry_available(entry.source_doctype, entry.source_name):
-		return {"ok": False, "message": _("Retry is not available for this entry.")}
+		return {
+			"ok": False,
+			"message": _("The operation cannot be run again: the source record is gone or no longer failed."),
+		}
 
 	message_log = getattr(frappe.local, "message_log", None)
 	message_count = len(message_log) if message_log is not None else 0
@@ -110,7 +113,7 @@ def retry(name: str) -> dict:
 		return {"ok": False, "message": cstr(e) or type(e).__name__}
 
 	mirror.sync(entry.source_doctype, entry.source_name)
-	return {"ok": True, "message": _("Retry triggered.")}
+	return {"ok": True, "message": _("Operation started again.")}
 
 
 @frappe.whitelist(methods=["POST"])

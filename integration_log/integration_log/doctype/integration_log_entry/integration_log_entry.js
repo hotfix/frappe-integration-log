@@ -11,12 +11,16 @@ frappe.ui.form.on("Integration Log Entry", {
 			});
 
 		if (frm.doc.state === "Open") {
-			frm.add_custom_button(__("Acknowledge"), () => {
+			frm.set_intro(
+				__("This entry is open. Check it and mark it as done once handled. Entries fixed by the source itself are set to resolved automatically."),
+				"orange"
+			);
+			frm.add_custom_button(__("Mark as done"), () => {
 				frappe.prompt(
-					{ fieldname: "note", fieldtype: "Small Text", label: __("Note") },
+					{ fieldname: "note", fieldtype: "Small Text", label: __("Note (optional)") },
 					(values) => call("acknowledge", { note: values.note || null }),
-					__("Acknowledge"),
-					__("Acknowledge")
+					__("Mark entry as done"),
+					__("Mark as done")
 				);
 			});
 		} else {
@@ -36,19 +40,21 @@ frappe.ui.form.on("Integration Log Entry", {
 		}
 
 		if (frm.doc.__onload && frm.doc.__onload.can_retry) {
-			frm.add_custom_button(__("Retry"), () => {
-				frappe.call({
-					method: "integration_log.api.retry",
-					args: { name: frm.doc.name },
-					freeze: true,
-					callback(r) {
-						const result = r.message || {};
-						frappe.show_alert({
-							message: result.message,
-							indicator: result.ok ? "green" : "red",
-						});
-						frm.reload_doc();
-					},
+			frm.add_custom_button(__("Run operation again"), () => {
+				frappe.confirm(__("Run the failed operation for this entry again?"), () => {
+					frappe.call({
+						method: "integration_log.api.retry",
+						args: { name: frm.doc.name },
+						freeze: true,
+						callback(r) {
+							const result = r.message || {};
+							frappe.show_alert({
+								message: result.message,
+								indicator: result.ok ? "green" : "red",
+							});
+							frm.reload_doc();
+						},
+					});
 				});
 			});
 		}

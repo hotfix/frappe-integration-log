@@ -264,6 +264,11 @@ class TestMirror(IntegrationTestCase):
 		self.assertEqual(len(entry.message), 10000)
 		self.assertEqual(len(entry.title), 140)
 
+	def test_long_title_cut_at_word_boundary(self):
+		entry = self._mirror(self._todo(description="word " * 100))
+		self.assertLessEqual(len(entry.title), 140)
+		self.assertTrue(entry.title.endswith("word…"))
+
 	def test_context_json(self):
 		self._register([todo_entry(context_fields=["status", "reference_name"])])
 		entry = self._mirror(self._todo())

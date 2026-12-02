@@ -6,6 +6,19 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- List: the indicator now shows the state (Open / Acknowledged / Resolved), coloured by severity for open entries; the redundant state column is gone.
+- One German wording: "Erledigt" (marked by a person) and "Behoben" (source fixed itself), explained on the state field and in a form hint; buttons are "Als erledigt markieren" and "Vorgang erneut ausführen" (with confirmation).
+- Entry form is grouped into sections (what happened, origin, handling, collapsed technical details).
+- Entry titles are shortened at a word boundary instead of mid-word.
+- Sidebar: short labels (Entries, By Source, Settings), settings no longer in a collapsed section.
+- Settings: sources table cannot gain or lose rows by hand, shows the app default, "Minimum severity" is explained; clearer descriptions for retention, Error Log and backfill.
+
+### Added
+
+- Workspace intro text, hint when no entries are selected for a bulk action, warning for a retention below 7 days, reasons in the retry error messages.
+
 ## [0.1.1] - 2026-12-02
 
 ### Changed

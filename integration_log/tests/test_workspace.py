@@ -104,7 +104,7 @@ class TestWorkspace(IntegrationTestCase):
 		)
 		# sidebar untouched by repeated sync
 		self.assertEqual(frappe.db.count("Sidebar", {"name": "Integration Log"}), 1)
-		self.assertEqual(len(frappe.get_doc("Sidebar", "Integration Log").items), 5)
+		self.assertEqual(len(frappe.get_doc("Sidebar", "Integration Log").items), 4)
 
 	def _remove_icon(self):
 		if frappe.db.exists("Desktop Icon", "Integration Log"):
@@ -116,10 +116,10 @@ class TestWorkspace(IntegrationTestCase):
 	def test_german_translations(self):
 		frappe.local.lang = "de"
 		try:
-			self.assertEqual(frappe._("Acknowledge"), "Erledigt")
+			self.assertEqual(frappe._("Mark as done"), "Als erledigt markieren")
 			self.assertEqual(frappe._("Reopen"), "Wieder öffnen")
-			self.assertEqual(frappe._("Retry"), "Wiederholen")
-			self.assertEqual(frappe._("Resolved", context="Integration Log Entry"), "Gelöst")
+			self.assertEqual(frappe._("Run operation again"), "Vorgang erneut ausführen")
+			self.assertEqual(frappe._("Resolved", context="Integration Log Entry"), "Behoben")
 			self.assertEqual(frappe._("Integration Log"), "Integrations-Protokoll")
 		finally:
 			frappe.local.lang = "en"

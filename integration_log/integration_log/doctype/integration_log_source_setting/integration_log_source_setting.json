@@ -42,7 +42,8 @@
    "fieldname": "app_default",
    "fieldtype": "Data",
    "label": "App Default",
-   "read_only": 1
+   "read_only": 1,
+   "in_list_view": 1
   }
  ],
  "permissions": [],

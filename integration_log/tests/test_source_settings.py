@@ -244,6 +244,16 @@ class TestSourceSettings(IntegrationTestCase):
 		self.assertEqual([(r.source_doctype, r.enabled) for r in rows], [("ToDo", 0)])
 		self.assertFalse(registry.get_source("ToDo").enabled)
 
+	def test_low_retention_warns(self):
+		settings = frappe.get_single(SETTINGS)
+		original = settings.retention_days
+		self.addCleanup(lambda: frappe.db.set_single_value(SETTINGS, "retention_days", original))
+		for days, warns in ((2, True), (90, False), (0, False)):
+			settings.retention_days = days
+			with patch("frappe.msgprint") as msgprint:
+				settings.validate()
+			self.assertEqual(msgprint.called, warns, days)
+
 	def test_failed_settings_read_is_not_cached(self):
 		registry.clear_cache()
 		with patch.object(frappe, "get_all", side_effect=RuntimeError("database error")):

@@ -11,21 +11,23 @@
    "fieldtype": "Check",
    "label": "Include Error Log",
    "default": "0",
-   "description": "Mirror Error Log records into the integration log."
+   "description": "Also show technical system errors (Error Log) in the integration log."
   },
   {
    "fieldname": "sources",
    "fieldtype": "Table",
    "label": "Sources",
    "options": "Integration Log Source Setting",
-   "description": "One row per registered source. Empty minimum severity = default of the app."
+   "description": "One row per registered source. Only entries at or above the minimum severity are created. Empty = default of the app.",
+   "cannot_add_rows": 1,
+   "cannot_delete_rows": 1
   },
   {
    "fieldname": "retention_days",
    "fieldtype": "Int",
    "label": "Retention (days)",
    "default": "90",
-   "description": "0 = never delete"
+   "description": "Acknowledged and resolved entries are deleted automatically after this many days. Open entries are kept. 0 = never delete."
   }
  ],
  "permissions": [
