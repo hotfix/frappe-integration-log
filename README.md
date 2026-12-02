@@ -1,4 +1,4 @@
-<img src="integration_log/public/images/logo.png" alt="" width="96" align="right">
+<p><img src="integration_log/public/images/logo.png" alt="" width="96"></p>
 
 # Integration Log
 
