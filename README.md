@@ -1,3 +1,5 @@
+<img src="integration_log/public/images/logo.png" alt="" width="96" align="right">
+
 # Integration Log
 
 [![License: GPL v3](https://img.shields.io/badge/license-GPLv3-blue.svg)](LICENSE)

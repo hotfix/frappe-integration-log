@@ -12,7 +12,7 @@ required_apps = []
 add_to_apps_screen = [
 	{
 		"name": "integration_log",
-		"logo": "/assets/integration_log/images/logo.svg",
+		"logo": "/assets/integration_log/images/logo.png",
 		"title": "Integration Log",
 		"route": "/desk/integration-log",
 		"has_permission": "integration_log.install.has_app_permission",
