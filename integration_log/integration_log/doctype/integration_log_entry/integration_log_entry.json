@@ -10,6 +10,7 @@
   "state",
   "severity",
   "title",
+  "summary",
   "message",
   "sb_origin",
   "source",
@@ -78,6 +79,15 @@
    "read_only": 1,
    "length": 140,
    "in_list_view": 1
+  },
+  {
+   "fieldname": "summary",
+   "fieldtype": "Data",
+   "label": "Summary",
+   "read_only": 1,
+   "length": 140,
+   "in_list_view": 1,
+   "description": "First line of the message."
   },
   {
    "fieldname": "message",
@@ -216,6 +226,6 @@
  "engine": "InnoDB",
  "editable_grid": 0,
  "owner": "Administrator",
- "modified": "2026-11-25 12:00:00.000000",
+ "modified": "2026-12-02 12:00:00.000000",
  "modified_by": "Administrator"
 }

@@ -10,10 +10,16 @@ frappe.ui.form.on("Integration Log Entry", {
 				callback: () => frm.reload_doc(),
 			});
 
+		if (frm.doc.summary || frm.doc.message) {
+			const colors = { error: "red", warning: "orange", info: "blue" };
+			frm.set_intro(frappe.utils.escape_html(frm.doc.summary || frm.doc.message), colors[frm.doc.severity] || "blue");
+		}
+
 		if (frm.doc.state === "Open") {
-			frm.set_intro(
+			frm.dashboard.add_comment(
 				__("This entry is open. Check it and mark it as done once handled. Entries fixed by the source itself are set to resolved automatically."),
-				"orange"
+				"blue",
+				true
 			);
 			frm.add_custom_button(__("Mark as done"), () => {
 				frappe.prompt(

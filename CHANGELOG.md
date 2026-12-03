@@ -11,6 +11,8 @@ All notable changes to this project are documented here. The format follows
 - List: the indicator now shows the state (Open / Acknowledged / Resolved), coloured by severity for open entries; the redundant state column is gone.
 - One German wording: "Erledigt" (marked by a person) and "Behoben" (source fixed itself), explained on the state field and in a form hint; buttons are "Als erledigt markieren" and "Vorgang erneut ausführen" (with confirmation).
 - Entry form is grouped into sections (what happened, origin, handling, collapsed technical details).
+- Entries have a new read-only "Summary" (first line of the message), shown in the list and as a banner at the top of the form; a patch fills it for existing entries.
+- "Resolved" uses the core German word "Geklärt" everywhere; "Acknowledged" stays "Erledigt".
 - Entry titles are shortened at a word boundary instead of mid-word.
 - Sidebar: short labels (Entries, By Source, Settings), settings no longer in a collapsed section.
 - Settings: sources table cannot gain or lose rows by hand, shows the app default, "Minimum severity" is explained; clearer descriptions for retention, Error Log and backfill.

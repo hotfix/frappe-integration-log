@@ -245,10 +245,11 @@ class TestSourceSettings(IntegrationTestCase):
 		self.assertFalse(registry.get_source("ToDo").enabled)
 
 	def test_low_retention_warns(self):
-		settings = frappe.get_single(SETTINGS)
-		original = settings.retention_days
+		original = frappe.db.get_single_value(SETTINGS, "retention_days")
 		self.addCleanup(lambda: frappe.db.set_single_value(SETTINGS, "retention_days", original))
-		for days, warns in ((2, True), (90, False), (0, False)):
+		frappe.db.set_single_value(SETTINGS, "retention_days", 90)
+		settings = frappe.get_doc(SETTINGS)
+		for days, warns in ((1, True), (2, True), (7, False), (90, False), (0, False)):
 			settings.retention_days = days
 			with patch("frappe.msgprint") as msgprint:
 				settings.validate()

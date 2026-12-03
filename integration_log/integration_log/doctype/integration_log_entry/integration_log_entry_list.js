@@ -5,7 +5,7 @@ frappe.listview_settings["Integration Log Entry"] = {
 	get_indicator(doc) {
 		// The indicator shows the state; the colour of an open entry follows its severity
 		if (doc.state === "Resolved") {
-			return [__("Resolved", null, "Integration Log Entry"), "green", "state,=,Resolved"];
+			return [__("Resolved"), "green", "state,=,Resolved"];
 		}
 		if (doc.state === "Acknowledged") {
 			return [__("Acknowledged"), "gray", "state,=,Acknowledged"];

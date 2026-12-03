@@ -24,7 +24,9 @@ class IntegrationLogSettings(Document):
 
 	def validate(self):
 		self._clean_sources()
-		if 0 < (self.retention_days or 0) < MIN_SAFE_RETENTION_DAYS:
+		if 0 < (self.retention_days or 0) < MIN_SAFE_RETENTION_DAYS and (
+			self.is_new() or self.has_value_changed("retention_days")
+		):
 			frappe.msgprint(
 				_("Acknowledged and resolved entries are deleted after only {0} days.").format(
 					self.retention_days

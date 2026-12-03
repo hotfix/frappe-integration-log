@@ -269,6 +269,15 @@ class TestMirror(IntegrationTestCase):
 		self.assertLessEqual(len(entry.title), 140)
 		self.assertTrue(entry.title.endswith("word…"))
 
+	def test_summary_is_first_line_of_message(self):
+		entry = self._mirror(self._todo(description="first line\nsecond line"))
+		self.assertEqual(entry.summary, "first line")
+
+	def test_title_hard_cut_and_short(self):
+		self.assertEqual(mirror._shorten("short", 140), "short")
+		cut = mirror._shorten("x" * 300, 140)
+		self.assertEqual((len(cut), cut[-1]), (140, "…"))
+
 	def test_context_json(self):
 		self._register([todo_entry(context_fields=["status", "reference_name"])])
 		entry = self._mirror(self._todo())

@@ -176,6 +176,7 @@ def _mirror_values(config: SourceConfig, doc, severity: str, group_key: str | No
 		"source": config.source,
 		"area": _area(config, doc),
 		"title": _shorten(title or _first_line(message) or doc.name, MAX_TITLE),
+		"summary": _shorten(_first_line(message), MAX_TITLE) or None,
 		"message": message,
 		"source_status": _source_status(config, doc),
 		"source_doctype": doc.doctype,

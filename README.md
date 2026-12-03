@@ -10,8 +10,8 @@
 A central log for integrations on Frappe v16. It is meant for teams that run several connectors (shops,
 marketplaces, carriers, payment providers) and do not want to check a separate log in every app. Apps that
 write their own sync or error log DocType register it with one hook entry. Integration Log mirrors the
-interesting rows into a single `Integration Log Entry` list, where users acknowledge, reopen and (if the
-source supports it) retry them. A workspace shows open errors and warnings at a glance.
+interesting rows into a single `Integration Log Entry` list, where users mark them as done, reopen and (if the
+source supports it) run the failed operation again. A workspace shows open errors and warnings at a glance.
 
 There is no dependency on ERPNext, and consumer apps do not need to depend on Integration Log. It is used by
 [modified_connector](https://github.com/hotfix/frappe-modified-connector), the ERPNext connector for
@@ -22,7 +22,7 @@ modified eCommerce shops, which registers its sync log with it.
 - One hook entry (`integration_logs`) per log DocType; no code dependency for the consumer app.
 - Mirroring on every change of the source row, with severities, automatic resolution per group and
   *Area* per entry.
-- Acknowledge (with note), reopen and retry, from the form and the list.
+- Mark as done (with note), reopen and run the operation again, from the form and the list.
 - Optional mirroring of Frappe's Error Log as the source "System".
 - Per-source settings: enable or disable a source and set its minimum severity.
 - Backfill of existing rows, daily retention cleanup.
@@ -53,8 +53,8 @@ registered sources. `System Manager` and `Integration Log Manager` can work with
    appear in the workspace and in the *Integration Log Entry* list.
 3. Optional: in **Integration Log Settings**, tick *Include Error Log*, adjust the *Sources* table and
    click *Backfill now* to mirror rows that existed before.
-4. Work through the open entries: fix the cause, then **Retry** (if the source supports it) or
-   **Acknowledge** them.
+4. Work through the open entries: fix the cause, then **Run operation again** (if the source supports it) or
+   **Mark as done**.
 
 ## Versions and updates
 
@@ -117,8 +117,8 @@ integration_logs = [
 | `group_fields` | list of str | `[]` | Fields that identify "the same thing" for automatic resolution (see below). |
 | `link_fields` | list of two str | none | `[doctype_field, name_field]` of the source row; fills the entry's linked document. |
 | `mirror_levels` | list of str | `["error", "warning"]` | Severities that create an entry. |
-| `retry_method` | str (dotted path) | none | Enables the Retry button. |
-| `can_retry_method` | str (dotted path) | none | Decides per row whether Retry is offered. |
+| `retry_method` | str (dotted path) | none | Enables the *Run operation again* button. |
+| `can_retry_method` | str (dotted path) | none | Decides per row whether *Run operation again* is offered. |
 
 Entries that fail validation (missing or unknown field, unknown severity, bad `mirror_levels`,
 `link_fields` without two items, DocType not installed, `Integration Log Entry` or
