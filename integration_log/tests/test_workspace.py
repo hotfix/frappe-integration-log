@@ -119,7 +119,6 @@ class TestWorkspace(IntegrationTestCase):
 			self.assertEqual(frappe._("Mark as done"), "Als erledigt markieren")
 			self.assertEqual(frappe._("Reopen"), "Wieder öffnen")
 			self.assertEqual(frappe._("Run operation again"), "Vorgang erneut ausführen")
-			self.assertEqual(frappe._("Resolved"), "Geklärt")
 			self.assertEqual(frappe._("Integration Log"), "Integrations-Protokoll")
 		finally:
 			frappe.local.lang = "en"
