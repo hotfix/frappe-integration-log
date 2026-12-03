@@ -151,7 +151,7 @@ msgstr "Offen nach Quelle"
 #. Log Entry'
 #: integration_log/integration_log/doctype/integration_log_entry/integration_log_entry.json:154
 msgid "Resolved Automatically"
-msgstr "Automatisch gelöst"
+msgstr "Automatisch geklärt"
 
 #. Label of the retention_days (Int) field in DocType 'Integration Log
 #. Settings'
@@ -283,6 +283,3 @@ msgstr "Fehler aus Ihren Anbindungen"
 
 msgid "Errors and warnings from connected systems, for example the shop, collect here. Check the open entries and mark them as done once handled."
 msgstr "Hier landen Fehler und Warnungen aus angebundenen Systemen, z. B. dem Shop. Offene Einträge prüfen und als erledigt markieren, sobald sie bearbeitet sind."
-
-msgid "Summary"
-msgstr "Zusammenfassung"
